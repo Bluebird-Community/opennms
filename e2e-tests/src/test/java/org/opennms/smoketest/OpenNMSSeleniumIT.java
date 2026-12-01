@@ -87,8 +87,10 @@ public class OpenNMSSeleniumIT extends AbstractOpenNMSSeleniumHelper {
             .withNetwork(Network.SHARED)
             // Increase the containers shared memory to 2GB to help prevent Firefox from crashing
             .withSharedMemorySize(2147483648L)
-            // Non-blocking entropy
-            .withEnv("JAVA_OPTS", "-Djava.security.egd=file:/dev/./urandom")
+            // Non-blocking entropy. The image's JDK 11.0.16 throws a NullPointerException reading
+            // cgroup v2 metrics on newer hosts (Ubuntu 26.04, kernel 7.0), so the Selenium server
+            // never starts. Without container support the JVM skips reading those metrics.
+            .withEnv("JAVA_OPTS", "-Djava.security.egd=file:/dev/./urandom -XX:-UseContainerSupport")
             .withEnv("SCREEN_WIDTH", "2048")
             .withEnv("SCREEN_HEIGHT", "1400")
             .withCreateContainerCmdModifier(createCmd -> {
