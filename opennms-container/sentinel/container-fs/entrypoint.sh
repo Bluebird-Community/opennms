@@ -479,6 +479,10 @@ function applyFeatureBootTemplates() {
         echo "[Features] Enabled: ${template}"
     }
 
+    # health.sh needs the health REST service. The image ships health.boot, but an etc
+    # volume reused from an older image does not have it, so write it on every start.
+    apply_template "health.boot"
+
     if [ -n "${IPC_STRATEGY}" ]; then
         echo "[Features] IPC strategy set to ${IPC_STRATEGY}."
         apply_template "sentinel-ipc-${IPC_STRATEGY}.boot" "sentinel-ipc.boot"
