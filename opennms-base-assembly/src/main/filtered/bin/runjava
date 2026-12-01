@@ -651,7 +651,7 @@ parseArgsAndDoStuff() {
         exit $?
     fi
 
-    if [ x"$location" != x"" ]; then
+    if [ -n "$location" ]; then
         JP="$location"
         setJava
         exit $?
