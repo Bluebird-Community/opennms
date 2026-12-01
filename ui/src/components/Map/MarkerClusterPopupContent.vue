@@ -38,16 +38,14 @@
 
 <script setup lang ="ts">
 import { PropType, computed } from 'vue'
-import { orderBy } from 'lodash'
+import { compareBy } from '@/lib/sorting'
 import { Marker, MarkerCluster as Cluster } from 'leaflet'
 import { OnmsIcon } from '@opennms/onms-ui'
 import Location from '@opennms/onms-ui/icons/action/Location.vue'
 import { useMapStore } from '@/stores/mapStore'
-import { useMenuStore } from '@/stores/menuStore'
 import { IpInterface, Node } from '@/types'
-import { MainMenu } from '@/types/mainMenu'
 import { useRouter } from 'vue-router'
-import { nodeDetailsRoute } from '@/components/Nodes/nodeDetailsRoute'
+import { nodeDetailsRoute } from '@/lib/nodeDetailsRoute'
 
 interface ClusterInfo {
   description: string
@@ -67,9 +65,7 @@ const props = defineProps({
 
 const router = useRouter()
 const mapStore = useMapStore()
-const menuStore = useMenuStore()
 
-const mainMenu = computed<MainMenu>(() => menuStore.mainMenu)
 const nodes = computed<Node[]>(() => mapStore.getNodes())
 const nodeLabelAlarmSeverityMap = computed(() => mapStore.getNodeAlarmSeverityMap())
 const latitude = computed(() => props.cluster.getLatLng().lat.toFixed(6))
@@ -106,7 +102,7 @@ const getItems = () => {
     } as ClusterInfo
   })
 
-  return orderBy(items, 'name', 'asc')
+  return items.sort(compareBy<ClusterInfo>('name'))
 }
 </script>
 

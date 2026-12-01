@@ -52,8 +52,12 @@ describe('nodeActionLinks', () => {
     expect(names.indexOf('surveillance-categories')).toBe(names.indexOf('availability') - 1)
   })
 
+  it('links Availability to the Vue Node Availability page', () => {
+    expect(mapLink('availability', node)).toBe('ui/#/node/42/availability')
+  })
+
   it('links Surveillance Categories to the category edit page for the node', () => {
-    expect(mapLink('surveillance-categories', node, ADMIN)).toBe('admin/categories.htm?edit&node=42')
+    expect(mapLink('surveillance-categories', node, ADMIN)).toBe('ui/#/admin/surveillance-categories?node=42')
   })
 
   // A label with & or # would otherwise corrupt the query string, losing addNew and nodeID.
