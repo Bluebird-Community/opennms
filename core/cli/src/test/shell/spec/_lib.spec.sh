@@ -290,7 +290,7 @@ END
   assertEquals "file2-one" "${TEST_FOO[1]}"
 }
 
-testReadTwoConfsOneScalarOneArray() {
+testReadTwoConfsOneArrayOneScalar() {
   file1="$(createConfFile)"
   file2="$(createConfFile)"
   cat <<END >"${file1}"
