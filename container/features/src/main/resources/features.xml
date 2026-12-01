@@ -808,6 +808,8 @@
         <feature>opennms-situation-feedback-api</feature>
         <feature>opennms-mate-api</feature>
         <feature>dropwizard-metrics</feature>
+        <!-- org.opennms.core.ipc.common.kafka imports org.opennms.core.health.api -->
+        <feature>opennms-health-api</feature>
         <bundle>wrap:mvn:com.google.protobuf/protobuf-java/${protobufVersion}</bundle>
         <!-- gson is a mandatory Import-Package of the wrapped protobuf-java-util bundle -->
         <bundle dependency="true">mvn:com.google.code.gson/gson/${gsonVersion}</bundle>
