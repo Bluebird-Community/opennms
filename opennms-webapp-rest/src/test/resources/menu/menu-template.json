@@ -21,7 +21,7 @@
         {
           "id": "searchInventory",
           "name": "Search",
-          "url": "element/index.jsp",
+          "url": "ui/index.html#/inventory-search",
           "roles": null
         }
       ]
