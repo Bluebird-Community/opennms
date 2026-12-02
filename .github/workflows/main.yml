@@ -187,6 +187,9 @@ jobs:
         - self-hosted
         - Linux
         - X64
+    env:
+      # Read by the Makefile, which then resolves Maven Central through the pkyrd cache.
+      MVN_CACHE_TOKEN: ${{ secrets.MVN_CACHE_TOKEN }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
       - name: Set up JDK 25
@@ -607,6 +610,9 @@ jobs:
     # GitHub-hosted runners without net.ipv4.ping_group_range in run 30452440928, so it is
     # verified as unnecessary rather than assumed.
     runs-on: ubuntu-latest
+    env:
+      # Read by the Makefile, which then resolves Maven Central through the pkyrd cache.
+      MVN_CACHE_TOKEN: ${{ secrets.MVN_CACHE_TOKEN }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
         with:
@@ -702,6 +708,9 @@ jobs:
     # .cicd-assets/postgres/compose.yaml via 'make spinup-postgres'; Docker and Compose
     # are both present on ubuntu-latest and the compose file binds no host paths.
     runs-on: ubuntu-latest
+    env:
+      # Read by the Makefile, which then resolves Maven Central through the pkyrd cache.
+      MVN_CACHE_TOKEN: ${{ secrets.MVN_CACHE_TOKEN }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
         with:
@@ -808,6 +817,9 @@ jobs:
         - self-hosted
         - Linux
         - X64
+    env:
+      # Read by the Makefile, which then resolves Maven Central through the pkyrd cache.
+      MVN_CACHE_TOKEN: ${{ secrets.MVN_CACHE_TOKEN }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
       - name: Set up JDK 25
@@ -893,6 +905,9 @@ jobs:
         - self-hosted
         - Linux
         - X64
+    env:
+      # Read by the Makefile, which then resolves Maven Central through the pkyrd cache.
+      MVN_CACHE_TOKEN: ${{ secrets.MVN_CACHE_TOKEN }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
       - name: Set up JDK 25
@@ -978,6 +993,9 @@ jobs:
         - self-hosted
         - Linux
         - X64
+    env:
+      # Read by the Makefile, which then resolves Maven Central through the pkyrd cache.
+      MVN_CACHE_TOKEN: ${{ secrets.MVN_CACHE_TOKEN }}
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803  # v6.1.0
       - name: Set up JDK 25

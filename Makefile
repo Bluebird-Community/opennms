@@ -10,6 +10,12 @@ ARTIFACTS_DIR         := target/artifacts
 MAVEN_SHARDS          := 1
 MAVEN_SHARD_IDX       := 0
 MAVEN_BIN             := ./mvnw
+# CI resolves Maven Central through the pkyrd cache. The token is an Actions secret, so
+# fork PRs and local builds leave MVN_CACHE_TOKEN empty and go to Central directly.
+# This is on MAVEN_BIN, not MAVEN_ARGS, because not every call site passes MAVEN_ARGS.
+ifneq ($(MVN_CACHE_TOKEN),)
+MAVEN_BIN             += --settings $(CURDIR)/.mvn/ci-settings.xml
+endif
 # Maven CLI flags and JVM options now live where Maven reads them itself:
 #   .mvn/maven.config  build hygiene flags, previously pasted into 16 call sites
 #   .mvn/jvm.config    heap and GC settings, previously an exported MAVEN_OPTS
@@ -110,7 +116,7 @@ help: ## Show this help
 deps-build:
 	@echo "Check build dependencies: Java JDK, NodeJS, PNMP, paste, python3"
 	@echo -n "👮‍♀️ Check Maven binary:          "
-	@command -v $(MAVEN_BIN) > /dev/null
+	@command -v $(firstword $(MAVEN_BIN)) > /dev/null
 	@echo $(OK)
 	@echo -n "👮‍♀️ Check Java runtime:          "
 	@command -v java > /dev/null
