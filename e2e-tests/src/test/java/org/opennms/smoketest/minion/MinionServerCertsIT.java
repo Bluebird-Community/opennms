@@ -41,6 +41,7 @@ import org.junit.ClassRule;
 import org.junit.Test;
 import org.junit.experimental.categories.Category;
 import org.opennms.smoketest.containers.MinionContainer;
+import org.opennms.smoketest.junit.ContainerRule;
 import org.opennms.smoketest.junit.MinionTests;
 import org.opennms.smoketest.stacks.MinionProfile;
 import org.opennms.smoketest.stacks.StackModel;
@@ -67,8 +68,7 @@ public class MinionServerCertsIT {
     private static final Path WORK_DIR = Paths.get("target", "minion-server-certs").toAbsolutePath();
     private static final Path CERT_DIR = generateCertificate();
 
-    @ClassRule
-    public static final MinionContainer MINION_CONTAINER = new MinionContainer(StackModel.newBuilder().build(), MinionProfile.newBuilder()
+    private static final MinionContainer MINION_CONTAINER = new MinionContainer(StackModel.newBuilder().build(), MinionProfile.newBuilder()
             // the Minion overlay is applied to $MINION_HOME/etc
             .withFile(WORK_DIR.resolve("minion-server-certs.env"), "minion-server-certs.env")
             // no OpenNMS in this stack, so the health check would never pass
@@ -83,6 +83,10 @@ public class MinionServerCertsIT {
         // mounted the way a deployment provides the certificates
         MINION_CONTAINER.withFileSystemBind(CERT_DIR.toString(), "/opt/minion/server-certs", BindMode.READ_ONLY);
     }
+
+    // Testcontainers 2.x containers no longer implement TestRule
+    @ClassRule
+    public static final ContainerRule MINION_RULE = ContainerRule.of(MINION_CONTAINER);
 
     private static Path generateCertificate() {
         final Path certDir = WORK_DIR.resolve("server-certs");
