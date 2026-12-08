@@ -466,7 +466,7 @@
         <repository>
             <id>bluebird-releases</id>
             <name>🚀 Maven Bluebird</name>
-            <url>https://repo.maven.bluebirdops.org/releases</url>
+            <url>https://mvn.repo.pkyrd.eu/releases</url>
         </repository>
         <repository>
             <id>opennms-3rdparty</id>
