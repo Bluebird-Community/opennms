@@ -90,11 +90,4 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-    <repositories>
-	<repository>
-	    <id>bluebird-releases</id>
-            <name>🚀 Maven Bluebird</name>
-	    <url>https://repo.maven.bluebirdops.org/releases</url>
-        </repository>
-    </repositories>
 </project>

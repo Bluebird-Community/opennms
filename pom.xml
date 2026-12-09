@@ -2233,9 +2233,8 @@
       <!--
         Whether to enable pulling snapshot dependencies from remote maven.
 
-        This should match <repositories> in the default reactor, *plus*
-        add the `opennms-snapshots` repo. (We skip the eclipse repository
-        as it's a special case.)
+        This should match <repositories> in the default reactor, with
+        snapshots enabled for Maven Central.
       -->
       <repositories>
         <repository>
@@ -2245,18 +2244,6 @@
           <releases>
             <enabled>true</enabled>
             <updatePolicy>never</updatePolicy>
-          </releases>
-          <snapshots>
-            <enabled>true</enabled>
-            <updatePolicy>${updatePolicy}</updatePolicy>
-          </snapshots>
-        </repository>
-        <repository>
-          <id>opennms-snapshots</id>
-          <name>OpenNMS Snapshot Maven Mega-Repository</name>
-          <url>https://maven.opennms.org/repository/everything/</url>
-          <releases>
-            <enabled>false</enabled>
           </releases>
           <snapshots>
             <enabled>true</enabled>
@@ -2286,18 +2273,6 @@
           <releases>
             <enabled>true</enabled>
             <updatePolicy>never</updatePolicy>
-          </releases>
-          <snapshots>
-            <enabled>true</enabled>
-            <updatePolicy>${updatePolicy}</updatePolicy>
-          </snapshots>
-        </pluginRepository>
-        <pluginRepository>
-          <id>opennms-snapshots</id>
-          <name>OpenNMS Snapshot Maven Mega-Repository</name>
-          <url>https://maven.opennms.org/repository/everything/</url>
-          <releases>
-            <enabled>false</enabled>
           </releases>
           <snapshots>
             <enabled>true</enabled>
@@ -5372,9 +5347,9 @@
       </snapshots>
     </pluginRepository>
     <pluginRepository>
-      <id>opennms-repo</id>
-      <name>OpenNMS Mega-Repository</name>
-      <url>https://maven.opennms.org/repository/everything/</url>
+      <id>bluebird-releases</id>
+      <name>Bluebird artifacts that Maven Central does not have</name>
+      <url>https://mvn.repo.pkyrd.eu/releases</url>
       <snapshots>
         <enabled>false</enabled>
       </snapshots>
@@ -5396,9 +5371,29 @@
       </snapshots>
     </repository>
     <repository>
-      <id>opennms-repo</id>
-      <name>OpenNMS Mega-Repository</name>
-      <url>https://maven.opennms.org/repository/everything/</url>
+      <id>bluebird-releases</id>
+      <name>Bluebird artifacts that Maven Central does not have</name>
+      <url>https://mvn.repo.pkyrd.eu/releases</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+    <!--
+      Declared here and not in the modules that use them directly, because every
+      module that depends on those modules resolves the same artifacts.
+    -->
+    <repository>
+      <id>atlassian-public</id>
+      <name>Atlassian builds, for example Jackson 1.9.14-atlassian and the Jira client</name>
+      <url>https://maven.artifacts.atlassian.com/</url>
+      <snapshots>
+        <enabled>false</enabled>
+      </snapshots>
+    </repository>
+    <repository>
+      <id>codelibs</id>
+      <name>Elasticsearch modules for the test API</name>
+      <url>https://maven.codelibs.org/</url>
       <snapshots>
         <enabled>false</enabled>
       </snapshots>
