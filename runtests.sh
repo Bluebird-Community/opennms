@@ -12,15 +12,13 @@ set -o pipefail
 
 JUNIT_PLUGIN_VERSION="$(grep '<maven.testing.plugin.version>' "${TOPDIR}/pom.xml" | sed -e 's,<[^>]*>,,g' -e 's, *,,g')"
 
-# Ensure the plugin is available
+# Ensure the JUnit provider is available, because the test run below is offline.
 # We swap to another directory so that we don't need to spend time parsing our current pom
-(cd /tmp && "$MVN" -llr org.apache.maven.plugins:maven-dependency-plugin:3.1.1:get \
-      -DremoteRepositories=https://maven.opennms.org/content/groups/opennms.org-release/ \
-      -Dartifact=org.opennms.maven.plugins:structure-maven-plugin:1.0 \
-      && "$MVN" org.apache.maven.plugins:maven-dependency-plugin::get \
+(cd /tmp && "$MVN" org.apache.maven.plugins:maven-dependency-plugin::get \
         -DartifactId=surefire-junit4 -DgroupId=org.apache.maven.surefire -Dversion="$JUNIT_PLUGIN_VERSION")
 
-# Now execute the plugin if the structure has not been generated yet
+# Now execute the structure plugin if the structure has not been generated yet.
+# Maven resolves it through the plugin repositories of the root pom.
 STRUCTURE_GRAPH_JSON="target/structure-graph.json"
 if [ ! -e $STRUCTURE_GRAPH_JSON ]; then
   "$MVN" org.opennms.maven.plugins:structure-maven-plugin:1.0:structure
