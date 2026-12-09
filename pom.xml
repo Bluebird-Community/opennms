@@ -5349,7 +5349,7 @@
     <pluginRepository>
       <id>bluebird-releases</id>
       <name>Bluebird artifacts that Maven Central does not have</name>
-      <url>https://mvn.repo.pkyrd.eu/opennms</url>
+      <url>https://mvn.repo.pkyrd.eu/releases</url>
       <snapshots>
         <enabled>false</enabled>
       </snapshots>
@@ -5373,7 +5373,7 @@
     <repository>
       <id>bluebird-releases</id>
       <name>Bluebird artifacts that Maven Central does not have</name>
-      <url>https://mvn.repo.pkyrd.eu/opennms</url>
+      <url>https://mvn.repo.pkyrd.eu/releases</url>
       <snapshots>
         <enabled>false</enabled>
       </snapshots>

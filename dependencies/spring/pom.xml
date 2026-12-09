@@ -129,10 +129,4 @@
        <artifactId>javassist</artifactId>
     </dependency>
   </dependencies>
-  <repositories>
-    <repository>
-      <id>opennms-3rdparty</id>
-      <url>https://mvn.repo.pkyrd.eu/opennms-thirdparty</url>
-    </repository>
-  </repositories>
 </project>

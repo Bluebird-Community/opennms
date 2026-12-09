@@ -158,11 +158,4 @@
             <type>xml</type>
         </dependency>
     </dependencies>
-    <repositories>
-        <repository>
-	    <id>opennms-3rdparty</id>
-	    <name>OpenNMS 3rd Party</name>
-	    <url>https://mvn.repo.pkyrd.eu/opennms-thirdparty</url>
-        </repository>
-    </repositories>
 </project>

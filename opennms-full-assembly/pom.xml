@@ -1095,10 +1095,6 @@
 
   <repositories>
     <repository>
-      <id>opennms-3rdparty</id>
-      <url>https://mvn.repo.pkyrd.eu/opennms-thirdparty</url>
-    </repository>
-    <repository>
       <id>atlassian-public</id>
       <url>https://maven.artifacts.atlassian.com/</url>
     </repository>
