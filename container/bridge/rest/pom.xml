@@ -90,11 +90,4 @@
             <scope>test</scope>
         </dependency>
     </dependencies>
-    <repositories>
-	<repository>
-	    <id>bluebird-releases</id>
-            <name>🚀 Maven Bluebird</name>
-	    <url>https://mvn.repo.pkyrd.eu/opennms</url>
-        </repository>
-    </repositories>
 </project>

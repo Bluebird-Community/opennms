@@ -464,11 +464,6 @@
     </dependencies>
     <repositories>
         <repository>
-            <id>bluebird-releases</id>
-            <name>🚀 Maven Bluebird</name>
-            <url>https://mvn.repo.pkyrd.eu/opennms</url>
-        </repository>
-        <repository>
             <id>opennms-3rdparty</id>
             <url>https://mvn.repo.pkyrd.eu/opennms-thirdparty</url>
         </repository>
