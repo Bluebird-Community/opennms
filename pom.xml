@@ -2233,9 +2233,8 @@
       <!--
         Whether to enable pulling snapshot dependencies from remote maven.
 
-        This should match <repositories> in the default reactor, *plus*
-        add the `opennms-snapshots` repo. (We skip the eclipse repository
-        as it's a special case.)
+        This should match <repositories> in the default reactor, with
+        snapshots enabled for Maven Central.
       -->
       <repositories>
         <repository>
@@ -2245,18 +2244,6 @@
           <releases>
             <enabled>true</enabled>
             <updatePolicy>never</updatePolicy>
-          </releases>
-          <snapshots>
-            <enabled>true</enabled>
-            <updatePolicy>${updatePolicy}</updatePolicy>
-          </snapshots>
-        </repository>
-        <repository>
-          <id>opennms-snapshots</id>
-          <name>OpenNMS Snapshot Maven Mega-Repository</name>
-          <url>https://maven.opennms.org/repository/everything/</url>
-          <releases>
-            <enabled>false</enabled>
           </releases>
           <snapshots>
             <enabled>true</enabled>
@@ -2286,18 +2273,6 @@
           <releases>
             <enabled>true</enabled>
             <updatePolicy>never</updatePolicy>
-          </releases>
-          <snapshots>
-            <enabled>true</enabled>
-            <updatePolicy>${updatePolicy}</updatePolicy>
-          </snapshots>
-        </pluginRepository>
-        <pluginRepository>
-          <id>opennms-snapshots</id>
-          <name>OpenNMS Snapshot Maven Mega-Repository</name>
-          <url>https://maven.opennms.org/repository/everything/</url>
-          <releases>
-            <enabled>false</enabled>
           </releases>
           <snapshots>
             <enabled>true</enabled>
@@ -5371,14 +5346,6 @@
         <enabled>false</enabled>
       </snapshots>
     </pluginRepository>
-    <pluginRepository>
-      <id>opennms-repo</id>
-      <name>OpenNMS Mega-Repository</name>
-      <url>https://maven.opennms.org/repository/everything/</url>
-      <snapshots>
-        <enabled>false</enabled>
-      </snapshots>
-    </pluginRepository>
   </pluginRepositories>
   <repositories>
     <!--
@@ -5391,14 +5358,6 @@
       <id>central</id>
       <name>Maven Central</name>
       <url>https://repo1.maven.org/maven2/</url>
-      <snapshots>
-        <enabled>false</enabled>
-      </snapshots>
-    </repository>
-    <repository>
-      <id>opennms-repo</id>
-      <name>OpenNMS Mega-Repository</name>
-      <url>https://maven.opennms.org/repository/everything/</url>
       <snapshots>
         <enabled>false</enabled>
       </snapshots>

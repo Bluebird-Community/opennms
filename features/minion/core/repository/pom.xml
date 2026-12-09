@@ -162,12 +162,12 @@
         <repository>
             <id>bluebird-releases</id>
             <name>🚀 Maven Bluebird</name>
-            <url>https://repo.maven.bluebirdops.org/releases</url>
+            <url>https://mvn.repo.pkyrd.eu/opennms</url>
         </repository>
         <repository>
 	    <id>opennms-3rdparty</id>
 	    <name>OpenNMS 3rd Party</name>
-	    <url>https://archive.opennms.com/repo-maven/3rdparty/</url>
+	    <url>https://mvn.repo.pkyrd.eu/opennms-thirdparty</url>
         </repository>
     </repositories>
 </project>

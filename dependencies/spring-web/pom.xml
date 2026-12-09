@@ -56,7 +56,7 @@
   <repositories>
     <repository>
       <id>opennms-3rdparty</id>
-      <url>https://archive.opennms.com/repo-maven/3rdparty/</url>
+      <url>https://mvn.repo.pkyrd.eu/opennms-thirdparty</url>
     </repository>
   </repositories>
 </project>

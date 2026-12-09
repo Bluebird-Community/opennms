@@ -25,9 +25,9 @@
   The Makefile passes this file to Maven only when MVN_CACHE_TOKEN is set.
   The mirror id stays "central". Maven records the repository id of each cached artifact,
   and the m2-thirdparty cache is shared with runs that have no token.
-  Only "central" is mirrored. opennms-repo and the other repositories are reached directly.
-  A wrong or expired token does not fail the build. Maven gets HTTP 401 from the cache
-  and resolves the same artifacts from opennms-repo instead.
+  Only "central" is mirrored. The other repositories are reached directly.
+  A wrong or expired token fails the build. Maven gets HTTP 401 from the cache
+  and no other repository serves the Maven Central artifacts.
 -->
 <settings xmlns="http://maven.apache.org/SETTINGS/1.2.0"
           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
