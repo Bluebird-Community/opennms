@@ -240,14 +240,18 @@ assemble: deps-build show-info ## Assemble the build artifacts with expensive ta
 .PHONY: quick-build
 quick-build: quick-compile quick-assemble ## Runs a quick compile and quick assemble for development
 
-.PHONY: quick-compile
-quick-compile: maven-structure-graph ## Quick compile to get fast feedback for development
-	# Pre-warm node/pnpm cache so the parallel reactor (-T 1C) below doesn't race
-	# on the shared ~/.m2/repository/com/github/eirslett/pnpm/<v>/pnpm-<v>.tar.gz
-	# download path. Only :org.opennms.ui and :org.opennms.core.web-assets bind
-	# frontend-maven-plugin:install-node-and-pnpm; running them serially first
-	# populates the cache, after which the parallel pass becomes a no-op for that goal.
+# Run this before any parallel (-T 1C) reactor build. Only :org.opennms.ui and
+# :org.opennms.core.web-assets bind frontend-maven-plugin:install-node-and-pnpm, and
+# both download node and pnpm to the same ~/.m2/repository/com/github/eirslett path
+# without a lock. In parallel, one module unpacks the tarball while the other is still
+# writing it, and the build fails with EOFException or "Input is not in the .gz format".
+# Running the goal serially first fills the cache, so the parallel pass finds it there.
+.PHONY: prewarm-frontend
+prewarm-frontend:
 	$(MAVEN_BIN) $(MAVEN_ARGS) -DskipTests=true -Dbuild.profile=default -Droot.dir=$(WORKING_DIRECTORY) -pl :org.opennms.ui,:org.opennms.core.web-assets com.github.eirslett:frontend-maven-plugin:install-node-and-pnpm 2>&1 | tee $(ARTIFACTS_DIR)/mvn.prewarm-frontend.log
+
+.PHONY: quick-compile
+quick-compile: maven-structure-graph prewarm-frontend ## Quick compile to get fast feedback for development
 	$(MAVEN_BIN) install $(MAVEN_ARGS) -T 1C -DskipTests=true -Dbuild.profile=default -Droot.dir=$(WORKING_DIRECTORY) -Dcyclonedx.skip=true 2>&1 | tee $(ARTIFACTS_DIR)/mvn.quick-compile.log
 
 .PHONY: quick-assemble
@@ -420,7 +424,7 @@ sentinel-e2e: deps-oci test-lists sentinel-oci minion-oci core-oci ## Run end to
 # We allow users here to pass a specific unit tests and projects to run.
 # Otherwise we run the full test suite
 .PHONY: unit-tests
-unit-tests: test-lists spinup-postgres ## Run full unit test suite, you can run specific tests in a projects with:
+unit-tests: test-lists spinup-postgres prewarm-frontend ## Run full unit test suite, you can run specific tests in a projects with:
 	$(eval U_TESTS ?= $(shell build-tooling/shard-list.sh --file $(ARTIFACTS_DIR)/tests/unit_tests_classnames --skip ./.cicd-assets/_skipTests.txt --shards $(MAVEN_SHARDS) --index $(MAVEN_SHARD_IDX)))
 	$(eval TEST_PROJECTS ?= $(shell cat ${ARTIFACTS_DIR}/tests/test_modules | paste -s -d, -))
 	# Parallel compiling with -T 1C works, but it doesn't for tests.
@@ -432,7 +436,7 @@ unit-tests: test-lists spinup-postgres ## Run full unit test suite, you can run 
 	if [ $(command -v ionice) ]; then ionice; fi; nice $(MAVEN_BIN) install $(MAVEN_ARGS) -DskipTests=false -DskipITs=true -DskipSurefire=false -DskipFailsafe=true -Dbuild.profile=default -Droot.dir=$(WORKING_DIRECTORY) -Dfailsafe.skipAfterFailureCount=1 -P!checkstyle -P!production -Pbuild-bamboo -Pcoverage -Dbuild.skip.tarball=true -DfailIfNoTests=false -Dsurefire.failIfNoSpecifiedTests=false -Dfailsafe.failIfNoSpecifiedTests=false -DrunPingTests=false --fail-fast -Dorg.opennms.core.test-api.dbCreateThreads=1 -Dorg.opennms.core.test-api.snmp.useMockSnmpStrategy=false -Dtest="$(U_TESTS)" --projects "$(TEST_PROJECTS)" 2>&1 | tee $(ARTIFACTS_DIR)/mvn.u_tests.log
 
 .PHONY: integration-tests
-integration-tests: test-lists spinup-postgres ## Run full integration test suit, you can run specific integration tests in a project with:
+integration-tests: test-lists spinup-postgres prewarm-frontend ## Run full integration test suit, you can run specific integration tests in a project with:
 	$(eval I_TESTS ?= $(shell build-tooling/shard-list.sh --file $(ARTIFACTS_DIR)/tests/integration_tests_classnames --skip ./.cicd-assets/_skipIntegrationTests.txt --shards $(MAVEN_SHARDS) --index $(MAVEN_SHARD_IDX)))
 	$(eval TEST_PROJECTS ?= $(shell cat $(ARTIFACTS_DIR)/tests/test_modules | paste -s -d, -))
 	# Parallel compiling with -T 1C works, but it doesn't for tests.
