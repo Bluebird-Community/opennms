@@ -12,5 +12,5 @@
   http://www.springframework.org/schema/util http://www.springframework.org/schema/util/spring-util-4.2.xsd
   http://xmlns.opennms.org/xsd/spring/onms-osgi http://xmlns.opennms.org/xsd/spring/onms-osgi.xsd
 ">
-    <bean id="pingerFactory" class="org.opennms.netmgt.icmp.jna.JnaPingerFactory"/>
+    <bean id="pingerFactory" class="org.opennms.netmgt.icmp.ffm.FfmPingerFactory"/>
 </beans>
