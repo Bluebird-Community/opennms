@@ -1271,6 +1271,8 @@
                  <ignoreClasses>
                    <!-- jline's FFM terminal provider; only selected on JDK 22+, JDK 21 uses the JNI/exec providers -->
                    <ignoreClass>org.jline.terminal.impl.ffm.*</ignoreClass>
+                   <!-- core/icmp-ffm targets Java 22; NativeDatagramSocket.createFfm() catches the LinkageError on JDK 21 and the pinger falls back -->
+                   <ignoreClass>org.opennms.jicmp.ffm.*</ignoreClass>
                  </ignoreClasses>
                  <ignoredScopes>
                    <ignoredScope>test</ignoredScope>
