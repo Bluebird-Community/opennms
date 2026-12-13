@@ -25,6 +25,16 @@
     <bundle originalUri="mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.jaxb-impl/[2,3)"
             replacement="mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.jaxb-runtime/2.3.2_1"
             mode="maven"/>
+    <!--
+      The Prometheus RemoteWrite plugin installs okhttp and okio. Both import javax.annotation without a version.
+      The system bundle exports it (JSR-250, 1.3.2) and so does the jsr305 bundle (1.1.0).
+      okhttp also imports javax.annotation.meta, which only jsr305 exports, so okhttp always wires to jsr305.
+      okio could wire to either, and when it took the system bundle the uses constraint on its okio export
+      failed the boot features at random. Pin okio to the jsr305 export so both wire the same way.
+    -->
+    <bundle originalUri="mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.okio/1.15.0_1"
+            replacement="wrap:mvn:org.apache.servicemix.bundles/org.apache.servicemix.bundles.okio/1.15.0_1$overwrite=merge&amp;Import-Package=javax.annotation;version=&quot;[1.1,1.2)&quot;,javax.crypto,javax.crypto.spec"
+            mode="maven"/>
   </bundleReplacements>
 
 </featuresProcessing>
