@@ -104,7 +104,7 @@ import org.springframework.transaction.support.TransactionTemplate;
         "classpath:/META-INF/opennms/applicationContext-pollerdTest.xml"
 })
 @JUnitConfigurationEnvironment(systemProperties={
-        "org.opennms.netmgt.icmp.pingerClass=org.opennms.netmgt.icmp.jna.JnaPinger"
+        "org.opennms.netmgt.icmp.pingerClass=org.opennms.netmgt.icmp.ffm.FfmPinger"
 })
 @JUnitTemporaryDatabase(tempDbClass=MockDatabase.class,reuseDatabase=false)
 public class PollerQueryManagerDaoIT implements TemporaryDatabaseAware<MockDatabase> {
