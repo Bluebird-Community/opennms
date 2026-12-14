@@ -1063,50 +1063,6 @@ jobs:
             target/artifacts/logs.tar.gz
             target/artifacts/e2e-tests-logs.tar.gz
 
-  publish-packages:
-    needs:
-      - core-packages
-      - minion-packages
-      - sentinel-packages
-    if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
-    runs-on: ubuntu-latest
-    container:
-      image: quay.io/bluebird/base-builder:ubuntu.0.1.8.b19
-    steps:
-      - name: Set a release package repository to stable
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: |
-          echo "TARGET=stable" >> ${GITHUB_ENV}
-      - name: Set package repository
-        run: |
-          echo "PKG_REPOSITORY=${TARGET:-develop}" >> ${GITHUB_ENV}
-      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53  # v6.0.0
-        with:
-          name: core-pkgs
-          path: target/artifacts/packages/core
-      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53  # v6.0.0
-        with:
-          name: minion-pkgs
-          path: target/artifacts/packages/minion
-      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53  # v6.0.0
-        with:
-          name: sentinel-pkgs
-          path: target/artifacts/packages/sentinel
-      - name: Publish Debian packages to Cloudsmith
-        shell: bash
-        run: |
-          export CLOUDSMITH_API_KEY=${{ secrets.CLOUDSMITH_API_KEY }}
-          for deb in $(find target/artifacts/packages -name "*.deb" -type f); do
-            cloudsmith push deb --republish bluebird/${{ env.PKG_REPOSITORY }}/any-distro/any-version ${deb};
-          done;
-      - name: Publish RPM packages to Cloudsmith
-        shell: bash
-        run: |
-          export CLOUDSMITH_API_KEY=${{ secrets.CLOUDSMITH_API_KEY }}
-          for rpm in $(find target/artifacts/packages -name "*.rpm" -type f); do
-            cloudsmith push rpm --republish bluebird/${{ env.PKG_REPOSITORY }}/any-distro/any-version ${rpm};
-          done;
-
   create-github-release:
     needs:
       - core-packages

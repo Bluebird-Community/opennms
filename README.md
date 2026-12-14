@@ -1,4 +1,4 @@
-[![main](https://github.com/Bluebird-Community/opennms/actions/workflows/main.yml/badge.svg)](https://github.com/Bluebird-Community/opennms/actions/workflows/main.yml) [![Hosted By: Cloudsmith](https://img.shields.io/badge/OSS%20hosting%20by-cloudsmith-blue?logo=cloudsmith&style=flat-square)](https://cloudsmith.com)
+[![main](https://github.com/Bluebird-Community/opennms/actions/workflows/main.yml/badge.svg)](https://github.com/Bluebird-Community/opennms/actions/workflows/main.yml)
 
 This is an open-source network monitoring platform that helps you visualize and monitor everything on your local and distributed networks.
 BluebirdOps offers comprehensive fault, performance, and traffic monitoring with alarm generation in one place.
@@ -109,13 +109,6 @@ make core-pkg-deb \
      sentinel-pkg-deb \
      sentinel-pkg-rpm
 ```
-
-## 🌈 Support
-
-[![Hosted By: Cloudsmith](https://img.shields.io/badge/OSS%20hosting%20by-cloudsmith-blue?logo=cloudsmith&style=for-the-badge)](https://cloudsmith.com)
-
-Package repository hosting is graciously provided by  [Cloudsmith](https://cloudsmith.com).
-Cloudsmith is the only fully hosted, cloud-native, universal package management solution that enables your organization to create, store, and share packages in any format, to any place, with total confidence.
 
 ## Licenses
 
